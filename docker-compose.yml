@@ -27,7 +27,7 @@ services:
             - redis
 
     pgsql:
-        image: 'postgres:15'
+        image: 'pgvector/pgvector:pg15'
         environment:
             PGPASSWORD: '${DB_PASSWORD:-password}'
             POSTGRES_DB: '${DB_DATABASE:-laravel}'

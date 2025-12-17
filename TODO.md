@@ -2,130 +2,164 @@
 
 ## Setup Inicial
 
-- [ ] **setup-1**: Buscar documentación online de LLPhant para verificar cambios más actualizados, luego instalar y configurar LLPhant para Laravel con soporte para OpenAI (composer require, verificar paquete correcto)
+- [x] **setup-1**: Buscar documentación online de LLPhant para verificar cambios más actualizados, luego instalar y configurar LLPhant para Laravel con soporte para OpenAI (composer require, verificar paquete correcto)
 - [ ] **setup-2**: Configurar variable de entorno OPENAI_API_KEY en .env (el usuario la proporcionará)
-- [ ] **setup-3**: Crear migración para instalar y habilitar extensión pgvector en PostgreSQL (CREATE EXTENSION IF NOT EXISTS vector;)
+- [x] **setup-3**: Crear migración para instalar y habilitar extensión pgvector en PostgreSQL (CREATE EXTENSION IF NOT EXISTS vector;)
 - [x] ~~**setup-4**: Verificar versión de PostgreSQL~~ (cancelada)
 
 ## Base de Datos
 
-- [ ] **db-1**: Crear migración para tabla messages (id, user_id, role enum 'user'|'assistant', content text, context_frame_id FK nullable, created_at, updated_at)
-- [ ] **db-2**: Crear migración para tabla context_frames (id, user_id FK, status enum 'closed', embedding vector(1536), summary text, messages_json jsonb nullable, value_score float nullable, message_count int default 0, created_at, updated_at)
-- [ ] **db-3**: Crear migración para tabla context_frame_message pivot (id, context_frame_id FK, message_id FK, order int, created_at, updated_at)
-- [ ] **db-4**: Crear migración para tabla conversation_sessions (id, user_id FK, last_message_at timestamp, messages_without_frame_count int default 0, is_being_processed boolean default false, created_at, updated_at)
-- [ ] **db-5**: Crear migración para tabla pillars (id, user_id FK, parent_id FK nullable, name string, slug string, type enum 'category'|'person'|'project'|'custom', description text nullable, created_at, updated_at)
-- [ ] **db-6**: Crear migración para tabla context_frame_pillar pivot (id, context_frame_id FK, pillar_id FK, relevance_score float nullable, created_at, updated_at)
-- [ ] **db-7**: Crear índices HNSW para búsqueda vectorial en context_frames.embedding (CREATE INDEX ON context_frames USING hnsw (embedding vector_cosine_ops))
-- [ ] **db-8**: Crear índices para optimizar consultas (user_id en todas las tablas, (user_id, slug) unique en pillars, (parent_id) en pillars para jerarquía, (context_frame_id, pillar_id) unique en pivot, (context_frame_id, order) en pivot, last_message_at en conversation_sessions)
+- [x] **db-1**: Crear migración para tabla messages (id, user_id, role enum 'user'|'assistant', content text, context_frame_id FK nullable, created_at, updated_at)
+- [x] **db-2**: Crear migración para tabla context_frames (id, user_id FK, status enum 'closed', embedding vector(1536), summary text, messages_json jsonb nullable, value_score float nullable, message_count int default 0, created_at, updated_at)
+- [x] **db-3**: Crear migración para tabla context_frame_message pivot (id, context_frame_id FK, message_id FK, order int, created_at, updated_at)
+- [x] **db-4**: Crear migración para tabla conversation_sessions (id, user_id FK, last_message_at timestamp, messages_without_frame_count int default 0, is_being_processed boolean default false, created_at, updated_at)
+- [x] **db-5**: Crear migración para tabla pillars (id, user_id FK, parent_id FK nullable, name string, slug string, type enum 'category'|'person'|'project'|'custom', description text nullable, created_at, updated_at)
+- [x] **db-6**: Crear migración para tabla context_frame_pillar pivot (id, context_frame_id FK, pillar_id FK, relevance_score float nullable, created_at, updated_at)
+- [x] **db-7**: Crear índices HNSW para búsqueda vectorial en context_frames.embedding (CREATE INDEX ON context_frames USING hnsw (embedding vector_cosine_ops))
+- [x] **db-8**: Crear índices para optimizar consultas (user_id en todas las tablas, (user_id, slug) unique en pillars, (parent_id) en pillars para jerarquía, (context_frame_id, pillar_id) unique en pivot, (context_frame_id, order) en pivot, last_message_at en conversation_sessions)
 
 ## Modelos Eloquent
 
-- [ ] **models-1**: Crear modelo Message con relaciones (user, contextFrame) y métodos helper
-- [ ] **models-2**: Crear modelo ContextFrame con relaciones (user, messages many-to-many, pillars many-to-many), scopes (closed)
-- [ ] **models-3**: Crear modelo ConversationSession con relaciones (user) y métodos para tracking de inactividad
-- [ ] **models-4**: Crear modelo Pillar con relaciones (user, parent, children recursivo, contextFrames many-to-many), métodos para obtener path completo, y scopes para jerarquía
+- [x] **models-1**: Crear modelo Message con relaciones (user, contextFrame) y métodos helper
+- [x] **models-2**: Crear modelo ContextFrame con relaciones (user, messages many-to-many, pillars many-to-many), scopes (closed)
+- [x] **models-3**: Crear modelo ConversationSession con relaciones (user) y métodos para tracking de inactividad
+- [x] **models-4**: Crear modelo Pillar con relaciones (user, parent, children recursivo, contextFrames many-to-many), métodos para obtener path completo, y scopes para jerarquía
 
 ## Domain Layer (Lógica de Negocio Pura)
 
 ### Value Objects
 
-- [ ] **domain-1**: Crear ValueObject Summary (content, languageStyle, validación de primera persona)
-- [ ] **domain-2**: Crear ValueObject Embedding (array de números, conversión a formato PostgreSQL vector)
-- [ ] **domain-3**: Crear ValueObject ValueEvaluationResult (hasValue, score, reason, topics)
+- [x] **domain-1**: Crear ValueObject Summary (content, languageStyle, validación de primera persona)
+- [x] **domain-2**: Crear ValueObject Embedding (array de números, conversión a formato PostgreSQL vector)
+- [x] **domain-3**: Crear ValueObject ValueEvaluationResult (hasValue, score, reason, topics)
 
 ### Domain Services (Lógica de Negocio)
 
-- [ ] **domain-4**: Crear ConversationValueEvaluator (evalúa si conversación tiene valor usando filtro rápido + LLM, retorna ValueEvaluationResult)
-- [ ] **domain-5**: Crear SummaryGenerator (genera summary en primera persona preservando lenguaje del usuario, retorna Summary ValueObject)
-- [ ] **domain-6**: Crear PillarAssigner (analiza mensajes con LLM para identificar pilares, crea pilares dinámicamente si no existen, asigna frame a múltiples pilares)
-- [ ] **domain-7**: Crear PillarHierarchyManager (maneja jerarquías de pilares, normalización de slugs, creación de paths)
+- [x] **domain-4**: Crear ConversationValueEvaluator (evalúa si conversación tiene valor usando filtro rápido + LLM, retorna ValueEvaluationResult)
+- [x] **domain-5**: Crear SummaryGenerator (genera summary en primera persona preservando lenguaje del usuario, retorna Summary ValueObject)
+- [x] **domain-6**: Crear PillarAssigner (analiza mensajes con LLM para identificar pilares, crea pilares dinámicamente si no existen, asigna frame a múltiples pilares)
+- [x] **domain-7**: Crear PillarHierarchyManager (maneja jerarquías de pilares, normalización de slugs, creación de paths)
 
 ### Repository Interfaces (Contratos)
 
-- [ ] **domain-8**: Crear MessageRepositoryInterface (save, findByUserId, findUnframed)
-- [ ] **domain-9**: Crear ContextFrameRepositoryInterface (create, findBySimilarity, findByPillar, findClosed)
-- [ ] **domain-10**: Crear PillarRepositoryInterface (create, findBySlug, findChildren, findTree)
-- [ ] **domain-11**: Crear ConversationSessionRepositoryInterface (updateOrCreate, findInactive, markAsProcessing)
+- [x] **domain-8**: Crear MessageRepositoryInterface (save, findByUserId, findUnframed)
+- [x] **domain-9**: Crear ContextFrameRepositoryInterface (create, findBySimilarity, findByPillar, findClosed)
+- [x] **domain-10**: Crear PillarRepositoryInterface (create, findBySlug, findChildren, findTree)
+- [x] **domain-11**: Crear ConversationSessionRepositoryInterface (updateOrCreate, findInactive, markAsProcessing)
 
 ## Application Layer (Casos de Uso / Orquestación)
 
 ### Use Cases
 
-- [ ] **application-1**: Crear SendMessageUseCase (recibe mensaje, guarda en messages sin frame, actualiza conversation_session, retorna respuesta del LLM)
-- [ ] **application-2**: Crear EvaluateConversationUseCase (evalúa valor con ConversationValueEvaluator, genera summary con SummaryGenerator, genera embedding, crea frame con repository, asigna pilares con PillarAssigner)
-- [ ] **application-3**: Crear GetConversationHistoryUseCase (obtiene mensajes de usuario, retorna historial)
-- [ ] **application-4**: Crear SearchFramesUseCase (busca frames por similitud usando RAG, opcionalmente filtra por pilar)
-- [ ] **application-5**: Crear InitializeUserPillarsUseCase (crea pilares base para nuevo usuario: Finanzas, Trabajo, Estudios, Familia, Amistades, Salud, Hobbies)
-- [ ] **application-6**: Crear GetPillarTreeUseCase (obtiene árbol jerárquico completo de pilares de un usuario)
-- [ ] **application-7**: Crear GetFramesByPillarUseCase (obtiene frames asignados a un pilar específico)
-- [ ] **application-8**: Crear GenerateProactiveSuggestionsUseCase (analiza context_frames y pilares, genera sugerencias proactivas)
+- [x] **application-1**: Crear SendMessageUseCase (recibe mensaje, guarda en messages sin frame, actualiza conversation_session, retorna respuesta del LLM)
+- [x] **application-2**: Crear EvaluateConversationUseCase (evalúa valor con ConversationValueEvaluator, genera summary con SummaryGenerator, genera embedding, crea frame con repository, asigna pilares con PillarAssigner)
+- [x] **application-3**: Crear GetConversationHistoryUseCase (obtiene mensajes de usuario, retorna historial)
+- [x] **application-4**: Crear SearchFramesUseCase (busca frames por similitud usando RAG, opcionalmente filtra por pilar)
+- [x] **application-5**: Crear InitializeUserPillarsUseCase (crea pilares base para nuevo usuario: Finanzas, Trabajo, Estudios, Familia, Amistades, Salud, Hobbies)
+- [x] **application-6**: Crear GetPillarTreeUseCase (obtiene árbol jerárquico completo de pilares de un usuario)
+- [x] **application-7**: Crear GetFramesByPillarUseCase (obtiene frames asignados a un pilar específico)
+- [x] **application-8**: Crear GenerateProactiveSuggestionsUseCase (analiza context_frames y pilares, genera sugerencias proactivas)
 
 ## Infrastructure Layer (Implementaciones Técnicas)
 
 ### Repository Implementations
 
-- [ ] **infrastructure-1**: Crear EloquentMessageRepository (implementa MessageRepositoryInterface usando Eloquent)
-- [ ] **infrastructure-2**: Crear EloquentContextFrameRepository (implementa ContextFrameRepositoryInterface, búsqueda vectorial con pgvector)
-- [ ] **infrastructure-3**: Crear EloquentPillarRepository (implementa PillarRepositoryInterface, manejo de jerarquías)
-- [ ] **infrastructure-4**: Crear EloquentConversationSessionRepository (implementa ConversationSessionRepositoryInterface)
+- [x] **infrastructure-1**: Crear EloquentMessageRepository (implementa MessageRepositoryInterface usando Eloquent)
+- [x] **infrastructure-2**: Crear EloquentContextFrameRepository (implementa ContextFrameRepositoryInterface, búsqueda vectorial con pgvector)
+- [x] **infrastructure-3**: Crear EloquentPillarRepository (implementa PillarRepositoryInterface, manejo de jerarquías)
+- [x] **infrastructure-4**: Crear EloquentConversationSessionRepository (implementa ConversationSessionRepositoryInterface)
 
 ### LLM Services (Implementaciones)
 
-- [ ] **infrastructure-5**: Crear EmbeddingGeneratorInterface (contrato para generar embeddings)
-- [ ] **infrastructure-6**: Crear OpenAIEmbeddingGenerator (implementa EmbeddingGeneratorInterface usando LLPhant OpenAI3SmallEmbeddingGenerator)
-- [ ] **infrastructure-7**: Crear ChatServiceInterface (contrato para chat con LLM)
-- [ ] **infrastructure-8**: Crear OpenAIChatService (implementa ChatServiceInterface usando LLPhant/OpenAI)
-- [ ] **infrastructure-9**: Crear PromptServiceInterface (contrato para ejecutar prompts con LLM)
-- [ ] **infrastructure-10**: Crear OpenAIPromptService (implementa PromptServiceInterface, maneja Structured Output)
+- [x] **infrastructure-5**: Crear EmbeddingGeneratorInterface (contrato para generar embeddings)
+- [x] **infrastructure-6**: Crear OpenAIEmbeddingGenerator (implementa EmbeddingGeneratorInterface usando LLPhant OpenAI3SmallEmbeddingGenerator)
+- [x] **infrastructure-7**: Crear ChatServiceInterface (contrato para chat con LLM)
+- [x] **infrastructure-8**: Crear OpenAIChatService (implementa ChatServiceInterface usando LLPhant/OpenAI)
+- [x] **infrastructure-9**: Crear PromptServiceInterface (contrato para ejecutar prompts con LLM)
+- [x] **infrastructure-10**: Crear OpenAIPromptService (implementa PromptServiceInterface, maneja Structured Output)
 
 ### Vector Search Services
 
-- [ ] **infrastructure-11**: Crear VectorSearchInterface (contrato para búsqueda semántica)
-- [ ] **infrastructure-12**: Crear PgVectorSearchService (implementa VectorSearchInterface usando pgvector con índices HNSW)
+- [x] **infrastructure-11**: Crear VectorSearchInterface (contrato para búsqueda semántica)
+- [x] **infrastructure-12**: Crear PgVectorSearchService (implementa VectorSearchInterface usando pgvector con índices HNSW)
 
 ### Service Provider / Dependency Injection
 
-- [ ] **infrastructure-13**: Crear AppServiceProvider o DomainServiceProvider para bindings de interfaces a implementaciones (repositorios, servicios LLM, vector search)
+- [x] **infrastructure-13**: Crear AppServiceProvider o DomainServiceProvider para bindings de interfaces a implementaciones (repositorios, servicios LLM, vector search)
 
 ## Jobs/Queues
 
-- [ ] **jobs-1**: Crear job EvaluateConversationFramesJob (scheduled cada 5 minutos) para evaluar conversaciones con inactividad > 10 minutos, usar EvaluateConversationUseCase, evitar procesamiento duplicado con is_being_processed
-- [ ] **jobs-2**: Crear job InitializeUserPillarsJob para ejecutar InitializeUserPillarsUseCase al registrar nuevo usuario
-- [ ] **jobs-3**: Crear job GenerateProactiveSuggestionsJob para ejecutar GenerateProactiveSuggestionsUseCase periódicamente
+- [x] **jobs-1**: Crear job EvaluateConversationFramesJob (scheduled cada 5 minutos) para evaluar conversaciones con inactividad > 10 minutos, usar EvaluateConversationUseCase, evitar procesamiento duplicado con is_being_processed
+- [x] **jobs-2**: Crear job InitializeUserPillarsJob para ejecutar InitializeUserPillarsUseCase al registrar nuevo usuario
+- [x] **jobs-3**: Crear job GenerateProactiveSuggestionsJob para ejecutar GenerateProactiveSuggestionsUseCase periódicamente
 
 ## Controllers (Presentation Layer)
 
-- [ ] **controllers-1**: Crear ChatController con método chat() que usa SendMessageUseCase, soporte para streaming
-- [ ] **controllers-2**: Crear ChatController método history() que usa GetConversationHistoryUseCase
-- [ ] **controllers-3**: Crear PillarController método index() que usa GetPillarTreeUseCase
-- [ ] **controllers-4**: Crear PillarController método show() que usa GetFramesByPillarUseCase
-- [ ] **controllers-5**: Crear SearchController método search() que usa SearchFramesUseCase
-- [ ] **routes-1**: Definir rutas API para chat (POST /api/chat, GET /api/chat/history), pilares (GET /api/pillars, GET /api/pillars/{id}/frames), búsqueda (POST /api/search)
-- [ ] **routes-2**: Configurar middleware de autenticación para todas las rutas API
+- [x] **controllers-1**: Crear ChatController con método chat() que usa SendMessageUseCase, soporte para streaming
+- [x] **controllers-2**: Crear ChatController método history() que usa GetConversationHistoryUseCase
+- [x] **controllers-3**: Crear PillarController método index() que usa GetPillarTreeUseCase
+- [x] **controllers-4**: Crear PillarController método show() que usa GetFramesByPillarUseCase
+- [x] **controllers-5**: Crear SearchController método search() que usa SearchFramesUseCase
+- [x] **routes-1**: Definir rutas API para chat (POST /api/chat, GET /api/chat/history), pilares (GET /api/pillars, GET /api/pillars/{id}/frames), búsqueda (POST /api/search)
+- [x] **routes-2**: Configurar middleware de autenticación para todas las rutas API
 
 ## Validación
 
-- [ ] **validation-1**: Crear ChatRequest FormRequest con validación para mensajes de chat
+- [x] **validation-1**: Crear ChatRequest FormRequest con validación para mensajes de chat
 
 ## Prompts y LLM
 
-- [ ] **prompts-1**: Crear sistema de prompts estructurados para el LLM (system prompt que defina el rol de manager personal)
+- [x] **prompts-1**: Crear sistema de prompts estructurados para el LLM (system prompt que defina el rol de manager personal)
 - [ ] **prompts-2**: Crear prompt template para extracción estructurada de información (Structured Output schema con intenciones y entidades)
-- [ ] **prompts-3**: Crear prompt template para generar summary en primera persona preservando lenguaje del usuario (como si fuera el usuario recordando su propia conversación, mantener expresiones exactas)
-- [ ] **prompts-4**: Crear prompt template para evaluar valor de conversación (Structured Output con has_value, value_score, reason, topics, contains_actionable_info)
-- [ ] **prompts-5**: Crear prompt template para análisis de pilares (Structured Output que identifica categorías principales, entidades como personas/proyectos, conceptos como deudas/preferencias, y estructura jerárquica completa de pilares donde debe estar el frame)
-- [ ] **prompts-6**: Crear prompt template para generación de respuestas contextuales usando RAG (usar summaries en primera persona como contexto, opcionalmente filtrar por pilar específico)
+- [x] **prompts-3**: Crear prompt template para generar summary en primera persona preservando lenguaje del usuario (como si fuera el usuario recordando su propia conversación, mantener expresiones exactas)
+- [x] **prompts-4**: Crear prompt template para evaluar valor de conversación (Structured Output con has_value, value_score, reason, topics, contains_actionable_info)
+- [x] **prompts-5**: Crear prompt template para análisis de pilares (Structured Output que identifica categorías principales, entidades como personas/proyectos, conceptos como deudas/preferencias, y estructura jerárquica completa de pilares donde debe estar el frame)
+- [x] **prompts-6**: Crear prompt template para generación de respuestas contextuales usando RAG (usar summaries en primera persona como contexto, opcionalmente filtrar por pilar específico)
 
 ## Streaming
 
 - [ ] **streaming-1**: Implementar streaming de respuestas tipo ChatGPT usando Server-Sent Events (SSE) o WebSockets
 - [ ] **streaming-2**: Crear endpoint /api/chat/stream para respuestas en streaming
 
+## Authentication
+
+- [ ] **auth-1**: Instalar y configurar Laravel Sanctum para autenticación API
+- [ ] **auth-2**: Crear AuthController con métodos register(), login(), logout()
+- [ ] **auth-3**: Crear RegisterRequest FormRequest con validación (name, email, password, password_confirmation)
+- [ ] **auth-4**: Crear LoginRequest FormRequest con validación (email, password)
+- [ ] **auth-5**: Configurar rutas de autenticación (POST /api/register, POST /api/login, POST /api/logout)
+- [ ] **auth-6**: Crear middleware de autenticación para rutas protegidas
+
 ## Frontend
 
-- [ ] **frontend-1**: Crear componente de chat UI (interfaz tipo ChatGPT con mensajes, input, botón enviar)
-- [ ] **frontend-2**: Integrar streaming de respuestas en el frontend (mostrar texto mientras se genera)
-- [ ] **frontend-3**: Implementar visualización de pilares jerárquicos (árbol de pilares, frames por pilar)
+### Authentication Pages
+
+- [ ] **frontend-auth-1**: Crear página Login.vue (formulario email/password, botón login, link a registro)
+- [ ] **frontend-auth-2**: Crear página Register.vue (formulario name/email/password/confirm, botón register, link a login)
+- [ ] **frontend-auth-3**: Crear layout AuthLayout.vue para páginas de autenticación (centrado, simple)
+
+### Chat Interface
+
+- [ ] **frontend-chat-1**: Crear layout AppLayout.vue con header (logo, nombre usuario, botón logout)
+- [ ] **frontend-chat-2**: Crear página Chat.vue (componente principal del chat)
+- [ ] **frontend-chat-3**: Crear componente ChatMessages.vue (lista de mensajes, scroll automático)
+- [ ] **frontend-chat-4**: Crear componente ChatInput.vue (input de texto, botón enviar, disabled mientras carga)
+- [ ] **frontend-chat-5**: Crear componente MessageBubble.vue (mensaje usuario/assistant con estilos diferentes)
+- [ ] **frontend-chat-6**: Integrar API calls (POST /api/chat para enviar mensaje, GET /api/chat/history para historial)
+- [ ] **frontend-chat-7**: Manejar estados de carga y errores en el chat
+- [ ] **frontend-chat-8**: Implementar auto-scroll al recibir nuevos mensajes
+
+### Navigation & Routing
+
+- [ ] **frontend-nav-1**: Configurar rutas Inertia (/, /login, /register, /chat)
+- [ ] **frontend-nav-2**: Crear middleware de redirección (usuarios autenticados → /chat, usuarios no autenticados → /login)
+- [ ] **frontend-nav-3**: Compartir datos de usuario autenticado en Inertia (HandleInertiaRequests)
+
+### Styling
+
+- [ ] **frontend-style-1**: Aplicar estilos Tailwind básicos al chat (colores, espaciado, tipografía)
+- [ ] **frontend-style-2**: Estilos responsivos para móvil y desktop
+- [ ] **frontend-style-3**: Estados hover y focus en botones e inputs
 
 ## Testing
 
@@ -164,7 +198,7 @@
 
 ## Scheduling
 
-- [ ] **scheduling-1**: Configurar scheduled tasks en routes/console.php para jobs periódicos (EvaluateConversationFramesJob cada 5 minutos, GenerateProactiveSuggestionsJob)
+- [x] **scheduling-1**: Configurar scheduled tasks en routes/console.php para jobs periódicos (EvaluateConversationFramesJob cada 5 minutos, GenerateProactiveSuggestionsJob)
 
 ## Documentación
 
@@ -180,4 +214,4 @@
 
 ---
 
-**Total**: 75 tareas pendientes, 1 cancelada
+**Total**: 49 tareas completadas, 44 tareas pendientes (authentication, frontend, streaming, testing, optimization, documentation), 1 cancelada
